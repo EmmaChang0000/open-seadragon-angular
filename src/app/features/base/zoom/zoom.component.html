@@ -1,1 +1,25 @@
-zoom
+<div class="viewer-wrapper">
+    <div class="status-message">
+        {{ statusMessage }}
+    </div>
+    <div class="controls">
+        <button (click)="openImage()">載入多張圖片（序列）</button>
+        <button (click)="openSingleImage()">載入單張圖片</button>
+        <button (click)="closeImage()">關閉圖片</button>
+        <button (click)="toggleFullPage()">切換全頁</button>
+        <button (click)="zoomIn()">放大</button>
+        <button (click)="zoomOut()">縮小</button>
+        <button (click)="goHome()">回到原點</button>
+    </div>
+    <div class="sequence-controls">
+        <button (click)="goToPreviousImage()" [disabled]="currentImageIndex <= 0">上一張</button>
+        <span class="image-counter">
+            {{ currentImageIndex + 1 }} / {{ totalImages }}
+        </span>
+        <button (click)="goToNextImage()" [disabled]="currentImageIndex >= totalImages - 1">下一張</button>
+        <button (click)="goToImage(0)" [disabled]="totalImages === 0">第一張</button>
+        {{totalImages}}
+        <button (click)="goToImage(totalImages - 1)" [disabled]="totalImages === 0">最後一張</button>
+    </div>
+    <div id="openseadragon-container"></div>
+</div>

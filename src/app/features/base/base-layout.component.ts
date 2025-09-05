@@ -12,7 +12,7 @@ import { CommonModule } from '@angular/common';
    <div class="flex flex-row">
     <app-base-images class="flex-[0_0_200px] border-r border-[#333]"></app-base-images>
     <app-base-openseadragon (toggleSetting)="toggleSetting()" class="flex-auto"></app-base-openseadragon>
-    <app-base-setting *ngIf="isOpenSetting" (toggleSetting)="toggleSetting()" class="flex-[0_0_200px] border-l border-[#333]"></app-base-setting>
+    <app-base-setting *ngIf="isOpenSetting" (toggleSetting)="toggleSetting()" class="flex-[0_0_350px] border-l border-[#333]"></app-base-setting>
    </div>
   `
 })

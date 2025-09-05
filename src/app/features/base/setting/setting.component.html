@@ -1,12 +1,12 @@
 <div class="settings-container">
-    <div class="settings-header">
-        <h2 class="text-2xl font-bold text-gray-800 mb-6">OpenSeadragon 設定</h2>
+    <div>
+        <h2 class="title-h2">OpenSeadragon 設定</h2>
     </div>
 
     <form [formGroup]="settingsForm" class="settings-form">
         <!-- 顯示控制區塊 -->
         <div class="settings-section">
-            <h3 class="section-title">顯示控制</h3>
+            <h3 class="title-h3">顯示控制</h3>
             <div class="settings-grid">
                 <div class="form-group">
                     <label class="checkbox-label">
@@ -68,7 +68,7 @@
 
         <!-- 導航器設定區塊 -->
         <div class="settings-section" *ngIf="showNavigatorSettings">
-            <h3 class="section-title">導航器設定</h3>
+            <h3 class="title-h3">導航器設定</h3>
             <div class="settings-grid">
                 <div class="form-group">
                     <label class="input-label">導航器位置</label>
@@ -120,7 +120,7 @@
 
         <!-- 控制列設定區塊 -->
         <div class="settings-section">
-            <h3 class="section-title">控制列設定</h3>
+            <h3 class="title-h3">控制列設定</h3>
             <div class="settings-grid">
                 <div class="form-group">
                     <label class="input-label">淡出延遲 (毫秒)</label>
@@ -136,7 +136,7 @@
 
         <!-- 動畫與縮放設定區塊 -->
         <div class="settings-section">
-            <h3 class="section-title">動畫與縮放設定</h3>
+            <h3 class="title-h3">動畫與縮放設定</h3>
             <div class="settings-grid">
                 <div class="form-group">
                     <label class="input-label">動畫時間 (秒)</label>
@@ -181,7 +181,7 @@
 
         <!-- 滑鼠手勢設定區塊 -->
         <div class="settings-section">
-            <h3 class="section-title">滑鼠手勢設定</h3>
+            <h3 class="title-h3">滑鼠手勢設定</h3>
             <div class="settings-grid">
                 <div class="form-group">
                     <label class="checkbox-label">
@@ -246,7 +246,7 @@
 
         <!-- 觸控手勢設定區塊 -->
         <div class="settings-section">
-            <h3 class="section-title">觸控手勢設定</h3>
+            <h3 class="title-h3">觸控手勢設定</h3>
             <div class="settings-grid">
                 <div class="form-group">
                     <label class="checkbox-label">
@@ -292,11 +292,11 @@
 
         <!-- 操作按鈕 -->
         <div class="settings-actions">
-            <button type="button" (click)="onResetToDefaults()" class="btn btn-secondary">
+            <button type="button" (click)="onResetToDefaults()" class="btn btn-gray">
                 重設為預設值
             </button>
 
-            <button type="button" (click)="onSaveSettings()" class="btn btn-primary">
+            <button type="button" (click)="onSaveSettings()" class="btn btn-blue">
                 儲存設定
             </button>
         </div>

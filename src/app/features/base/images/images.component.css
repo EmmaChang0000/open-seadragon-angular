@@ -1,9 +1,5 @@
 .images-container {
-  @apply p-4 bg-yellow-500 h-full w-full;
-}
-
-.images-title {
-  @apply text-lg font-semibold text-gray-800 mb-4;
+  @apply spacing-content bg-yellow-500 h-full w-full;
 }
 
 .images-list {
@@ -11,7 +7,7 @@
 }
 
 .image-item {
-  @apply flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer transition-all duration-200 hover:bg-gray-50 hover:shadow-sm;
+  @apply container-card flex items-center cursor-pointer transition-smooth hover:shadow-medium;
 }
 
 .image-item:not(.selected):hover {
@@ -31,7 +27,7 @@
 }
 
 .selected-indicator {
-  @apply w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-bold shadow-sm;
+  @apply w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-bold shadow-subtle;
 }
 
 .image-info {
@@ -43,7 +39,7 @@
 }
 
 .image-size {
-  @apply text-sm text-gray-500;
+  @apply text-small;
 }
 
 .no-images {

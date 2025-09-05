@@ -1,23 +1,23 @@
 <div class="viewer-wrapper">
-    <div class="sequence-controls">
-        <button (click)="goToPreviousImage()" [disabled]="currentImageIndex <= 0">上一張</button>
+    <div class="btn-group">
+        <button class="btn btn-green" (click)="goToPreviousImage()" [disabled]="currentImageIndex <= 0">上一張</button>
         <span class="image-counter">
             {{ currentImageIndex + 1 }} / {{ images.length }}
         </span>
-        <button (click)="goToNextImage()" [disabled]="currentImageIndex >= images.length - 1">下一張</button>
-        <button (click)="goToIndexImage(0)" [disabled]="images.length === 0">第一張</button>
-        <button (click)="goToIndexImage(images.length - 1)" [disabled]="images.length === 0">最後一張</button>
+        <button class="btn btn-green" (click)="goToNextImage()" [disabled]="currentImageIndex >= images.length - 1">下一張</button>
+        <button class="btn btn-green" (click)="goToIndexImage(0)" [disabled]="images.length === 0">第一張</button>
+        <button class="btn btn-green" (click)="goToIndexImage(images.length - 1)" [disabled]="images.length === 0">最後一張</button>
     </div>
     <div id="openseadragon-container"></div>
-    <div class="flex flex-row justify-between">
+    <div class="flex flex-row justify-between gap-2">
         <div class="status-message">{{ statusMessage }}</div>
-        <button type="button" class="bg-blue-500 text-white px-4 py-2 rounded-md" (click)="onToggleSetting()">設定</button>
+        <button type="button" class="btn btn-blue" (click)="onToggleSetting()">設定</button>
     </div>
-    <div class="controls">
-        <button (click)="closeImage()">關閉圖片</button>
-        <button (click)="toggleFullPage()">切換全頁</button>
-        <button (click)="zoomIn()">放大</button>
-        <button (click)="zoomOut()">縮小</button>
-        <button (click)="goHome()">回到原點</button>
+    <div class="btn-group">
+        <button class="btn btn-blue" (click)="closeImage()">關閉圖片</button>
+        <button class="btn btn-blue" (click)="toggleFullPage()">切換全頁</button>
+        <button class="btn btn-blue" (click)="zoomIn()">放大</button>
+        <button class="btn btn-blue" (click)="zoomOut()">縮小</button>
+        <button class="btn btn-blue" (click)="goHome()">回到原點</button>
     </div>
 </div>

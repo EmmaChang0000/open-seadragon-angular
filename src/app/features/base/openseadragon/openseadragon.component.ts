@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, NgZone, Output, EventEmitter, inject } from '@angular/core';
 import OpenSeadragon from 'openseadragon';
-import { Subscription, combineLatest } from 'rxjs';
-import { filter, take } from 'rxjs/operators';
+import { Subscription } from 'rxjs';
+import { filter, take, switchMap } from 'rxjs/operators';
 import { OpenSeadragonImagesService } from '../../../service/openseadragon-images.service';
 import { OpenSeadragonSettingService } from '../../../service/openseadragon-setting.service';
 import { IOpenSeadragonImages } from '../../../model/openSeadragon-images';
@@ -23,21 +23,19 @@ export class BaseOpenseadragonComponent implements OnInit, OnDestroy {
   images: IOpenSeadragonImages[] = [];
   currentImageIndex: number = 0;
 
-  constructor(private ngZone: NgZone) {}
+  constructor(private ngZone: NgZone) { }
 
   ngOnInit() {
     this.subscription.add(
       this.imagesService.images$.pipe(
         filter(images => images.length > 0),
-        take(1)
-      ).subscribe(images => {
-        console.log(images);
-        this.images = images;
-      })
-    );
-
-    this.subscription.add(
-      this.settingService.settings$.subscribe(settings => {
+        take(1),
+        switchMap(images => {
+          this.images = images;
+          return this.settingService.settings$;
+        })
+      ).subscribe(settings => {
+        if (this.viewer) this.viewer.destroy();
         this.ngZone.runOutsideAngular(() => {
           this.initializeViewer(settings);
         });
@@ -60,30 +58,34 @@ export class BaseOpenseadragonComponent implements OnInit, OnDestroy {
   }
 
   private initializeViewer(settings: IOpenSeadragonSettings) {
-    if (this.viewer) this.viewer.destroy();
-
     this.viewer = OpenSeadragon({
       id: "openseadragon-container",
       prefixUrl: "assets/openseadragon/images/",
       tileSources: [],
+      drawer: 'canvas',
+      contextOptions: {
+        willReadFrequently: true
+      },
       ...settings as any
     });
 
     this.viewer.addHandler('open', () => {
-      this.statusMessage = `圖片已載入，共 ${this.viewer?.world.getItemCount()} 張`;
+      this.ngZone.run(() => {
+        this.statusMessage = `圖片已載入，共 ${this.viewer?.world.getItemCount()} 張`;
+      });
     });
+
+    this.viewer.open(this.images.map(img => ({
+      type: img.type,
+      url: img.url
+    })));
+  }
+
+  onToggleSetting() {
+    this.toggleSetting.emit();
   }
 
   // Events
-  openImage() {
-    if (this.viewer && this.images.length > 0) {
-      this.viewer.open(this.images.map(img => ({
-        type: img.type,
-        url: img.url
-      })));
-    }
-  }
-
   closeImage() {
     if (this.viewer) {
       this.viewer.close();
@@ -129,17 +131,13 @@ export class BaseOpenseadragonComponent implements OnInit, OnDestroy {
     }
   }
 
+  goToIndexImage(pageIndex: number) {
+    this.imagesService.selectImage(pageIndex);
+  }
+
   goToImage(pageIndex: number) {
     if (this.viewer && pageIndex >= 0 && pageIndex < this.images.length) {
       this.viewer.goToPage(pageIndex);
     }
-  }
-
-  getCurrentImageIndex(): number {
-    return this.currentImageIndex;
-  }
-
-  getTotalImages(): number {
-    return this.images.length;
   }
 }

@@ -1,0 +1,27 @@
+<div class="images-container">
+  <h2 class="images-title">圖片列表</h2>
+  
+  <div class="images-list" *ngIf="images.length > 0; else noImages">
+    <div 
+      class="image-item" 
+      *ngFor="let image of images; let i = index"
+      [class.selected]="i === selectedIndex"
+      (click)="selectImage(i)">
+      
+      <div class="image-info">
+        <div class="image-name">{{ image.name }}</div>
+        <div class="image-size">{{ image.size | fileSize }}</div>
+      </div>
+      
+      <div class="selected-indicator" *ngIf="i === selectedIndex">
+        ✓
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noImages>
+    <div class="no-images">
+      <p>暫無圖片</p>
+    </div>
+  </ng-template>
+</div>

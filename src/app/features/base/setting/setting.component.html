@@ -1,0 +1,305 @@
+<div class="settings-container">
+    <div class="settings-header">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">OpenSeadragon 設定</h2>
+    </div>
+
+    <form [formGroup]="settingsForm" class="settings-form">
+
+        <!-- 顯示控制區塊 -->
+        <div class="settings-section">
+            <h3 class="section-title">顯示控制</h3>
+            <div class="settings-grid">
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="showNavigator">
+                        <span class="checkmark"></span>
+                        顯示縮圖導航器
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="showRotationControl">
+                        <span class="checkmark"></span>
+                        顯示旋轉控制
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="showFullPageControl">
+                        <span class="checkmark"></span>
+                        顯示全頁模式
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="showZoomControl">
+                        <span class="checkmark"></span>
+                        顯示縮放控制
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="showHomeControl">
+                        <span class="checkmark"></span>
+                        顯示回到原點
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="showFlipControl">
+                        <span class="checkmark"></span>
+                        顯示翻轉控制
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="showSequenceControl">
+                        <span class="checkmark"></span>
+                        顯示序列控制
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 導航器設定區塊 -->
+        <div class="settings-section" *ngIf="showNavigatorSettings">
+            <h3 class="section-title">導航器設定</h3>
+            <div class="settings-grid">
+                <div class="form-group">
+                    <label class="input-label">導航器位置</label>
+                    <select formControlName="navigatorPosition" class="form-select">
+                        <option *ngFor="let position of navigatorPositions" [value]="position.value">
+                            {{position.label}}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="input-label">大小比例</label>
+                    <input type="number" formControlName="navigatorSizeRatio" min="0.1" max="1" step="0.1"
+                        class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="navigatorMaintainSizeRatio">
+                        <span class="checkmark"></span>
+                        維持大小比例
+                    </label>
+                </div>
+
+                <!-- 絕對位置設定 -->
+                <div *ngIf="showAbsolutePositionSettings" class="absolute-position-settings">
+                    <div class="form-group">
+                        <label class="input-label">頂部位置 (px)</label>
+                        <input type="number" formControlName="navigatorTop" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="input-label">左側位置 (px)</label>
+                        <input type="number" formControlName="navigatorLeft" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="input-label">高度 (px)</label>
+                        <input type="number" formControlName="navigatorHeight" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="input-label">寬度 (px)</label>
+                        <input type="number" formControlName="navigatorWidth" class="form-input">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 控制列設定區塊 -->
+        <div class="settings-section">
+            <h3 class="section-title">控制列設定</h3>
+            <div class="settings-grid">
+                <div class="form-group">
+                    <label class="input-label">淡出延遲 (毫秒)</label>
+                    <input type="number" formControlName="controlsFadeDelay" min="0" step="100" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="input-label">淡出動畫時間 (毫秒)</label>
+                    <input type="number" formControlName="controlsFadeLength" min="0" step="100" class="form-input">
+                </div>
+            </div>
+        </div>
+
+        <!-- 動畫與縮放設定區塊 -->
+        <div class="settings-section">
+            <h3 class="section-title">動畫與縮放設定</h3>
+            <div class="settings-grid">
+                <div class="form-group">
+                    <label class="input-label">動畫時間 (秒)</label>
+                    <input type="number" formControlName="animationTime" min="0" step="0.1" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="input-label">混合時間 (秒)</label>
+                    <input type="number" formControlName="blendTime" min="0" step="0.1" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="input-label">最大縮放像素比</label>
+                    <input type="number" formControlName="maxZoomPixelRatio" min="1" step="0.5" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="input-label">最小縮放等級</label>
+                    <input type="number" formControlName="minZoomLevel" min="0.01" step="0.01" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="input-label">可見區域比例</label>
+                    <input type="number" formControlName="visibilityRatio" min="0.1" max="1" step="0.1"
+                        class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="input-label">滾輪縮放比例</label>
+                    <input type="number" formControlName="zoomPerScroll" min="1" step="0.1" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="constrainDuringPan">
+                        <span class="checkmark"></span>
+                        平移時限制邊界
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 滑鼠手勢設定區塊 -->
+        <div class="settings-section">
+            <h3 class="section-title">滑鼠手勢設定</h3>
+            <div class="settings-grid">
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="mouseNavEnabled">
+                        <span class="checkmark"></span>
+                        啟用滑鼠導航
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="mouseScrollToZoom">
+                        <span class="checkmark"></span>
+                        滾輪縮放
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="mouseClickToZoom">
+                        <span class="checkmark"></span>
+                        點擊縮放
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="mouseDblClickToZoom">
+                        <span class="checkmark"></span>
+                        雙擊縮放
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="mousePinchToZoom">
+                        <span class="checkmark"></span>
+                        捏合縮放
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="mouseFlickEnabled">
+                        <span class="checkmark"></span>
+                        快速滑動
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="input-label">最小滑動速度</label>
+                    <input type="number" formControlName="mouseFlickMinSpeed" min="0" step="10" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="input-label">滑動慣性</label>
+                    <input type="number" formControlName="mouseFlickMomentum" min="0" max="1" step="0.05"
+                        class="form-input">
+                </div>
+            </div>
+        </div>
+
+        <!-- 觸控手勢設定區塊 -->
+        <div class="settings-section">
+            <h3 class="section-title">觸控手勢設定</h3>
+            <div class="settings-grid">
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="touchScrollToZoom">
+                        <span class="checkmark"></span>
+                        觸控滾動縮放
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="touchClickToZoom">
+                        <span class="checkmark"></span>
+                        觸控點擊縮放
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="touchDblClickToZoom">
+                        <span class="checkmark"></span>
+                        觸控雙擊縮放
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="touchPinchToZoom">
+                        <span class="checkmark"></span>
+                        觸控捏合縮放
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="touchFlickEnabled">
+                        <span class="checkmark"></span>
+                        觸控快速滑動
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 操作按鈕 -->
+        <div class="settings-actions">
+            <button type="button" (click)="onResetToDefaults()" class="btn btn-secondary">
+                重設為預設值
+            </button>
+
+            <button type="button" (click)="onSaveSettings()" class="btn btn-primary">
+                儲存設定
+            </button>
+        </div>
+    </form>
+</div>

@@ -1,14 +1,14 @@
 import { Routes } from '@angular/router';
-import { BaseZoomComponent } from './zoom/zoom.component';
+import { BaseLayoutComponent } from './base-layout.component';
 
 export const BASE_ROUTES: Routes = [
   {
-    path: 'zoom',
-    component: BaseZoomComponent
+    path: 'openseadragon',
+    component: BaseLayoutComponent
   },
   {
     path: '',
-    redirectTo: 'zoom',
+    redirectTo: 'openseadragon',
     pathMatch: 'full'
   }
 ];

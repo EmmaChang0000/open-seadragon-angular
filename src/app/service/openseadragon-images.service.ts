@@ -15,8 +15,8 @@ export class OpenSeadragonImagesService {
         },
         {
             type: 'image',
-            url: 'assets/images/sample-image2.jpg',
-            name: '範例圖2'
+            url: 'assets/images/wikimedia.jpg',
+            name: '範例圖3'
         }
     ];
 

@@ -62,6 +62,8 @@ export class BaseOpenseadragonComponent implements OnInit, OnDestroy {
       id: "openseadragon-container",
       prefixUrl: "assets/openseadragon/images/",
       tileSources: [],
+      sequenceMode: true,
+      showReferenceStrip: false,
       drawer: 'canvas',
       contextOptions: {
         willReadFrequently: true
@@ -71,7 +73,7 @@ export class BaseOpenseadragonComponent implements OnInit, OnDestroy {
 
     this.viewer.addHandler('open', () => {
       this.ngZone.run(() => {
-        this.statusMessage = `圖片已載入，共 ${this.viewer?.world.getItemCount()} 張`;
+        this.statusMessage = `圖片已載入，共 ${this.images.length} 張`;
       });
     });
 

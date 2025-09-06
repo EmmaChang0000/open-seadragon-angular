@@ -1,0 +1,15 @@
+.viewer-wrapper {
+  @apply flex flex-col items-center gap-5 spacing-section;
+}
+
+.status-message {
+  @apply status-info text-center min-h-5;
+}
+
+.image-counter {
+  @apply px-4 py-2 bg-gray-500 text-white rounded-md font-medium min-w-20 text-center;
+}
+
+#openseadragon-container {
+  @apply w-[800px] h-[600px] border-2 border-gray-300 rounded-lg shadow-medium;
+}

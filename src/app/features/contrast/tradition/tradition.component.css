@@ -1,110 +1,32 @@
-.settings-container {
-    @apply spacing-content bg-yellow-500 h-screen overflow-auto flex flex-col;
+.viewer-wrapper {
+    @apply flex flex-col items-center gap-2 spacing-section;
 }
 
-.settings-form {
-    @apply flex flex-col;
+.status-message {
+    @apply status-info text-center min-h-5;
 }
 
-.settings-section {
-    @apply container-section;
+.load-time {
+    @apply px-4 py-2 bg-green-600 flex text-green-100 rounded-md font-medium text-sm;
 }
 
-.settings-grid {
-    @apply grid grid-cols-1 gap-4;
+.load-time span {
+    margin: auto;
 }
 
-.form-group {
-    @apply flex flex-col gap-2;
+.image-counter {
+    @apply px-4 py-2 bg-gray-500 text-white rounded-md font-medium min-w-20 text-center;
 }
 
-/* 使用全域樣式，只保留特殊的標籤樣式 */
-.input-label {
-    @apply form-label;
+#openseadragon-container {
+    @apply w-[500px] h-[300px] border-2 border-gray-300 rounded-lg shadow-medium relative;
 }
 
-/* 自定義複選框樣式 - 保留原有的設計 */
-.checkbox-label {
-    @apply flex items-center cursor-pointer text-sm text-gray-700 relative pl-8;
+.loading-indicator {
+    @apply absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center z-10;
 }
 
-.checkbox-label input[type="checkbox"] {
-    @apply absolute opacity-0 cursor-pointer h-0 w-0;
+.spinner {
+    @apply w-10 h-10 border-4 border-gray-300 border-t-blue-500 rounded-full animate-spin mx-auto mb-2;
 }
-
-.checkmark {
-    @apply absolute left-0 top-1/2 -translate-y-1/2 h-5 w-5 bg-white border-2 border-gray-300 rounded transition-all duration-200;
-}
-
-.checkbox-label:hover input ~ .checkmark {
-    @apply border-blue-500 bg-blue-50;
-}
-
-.checkbox-label input:checked ~ .checkmark {
-    @apply bg-blue-500 border-blue-500;
-}
-
-.checkmark:after {
-    @apply content-[''] absolute hidden left-1 top-0.5 w-1.5 h-2.5 border-white border-r-2 border-b-2 transform rotate-45;
-}
-
-.checkbox-label input:checked ~ .checkmark:after {
-    @apply block;
-}
-
-/* 絕對位置設定區域 */
-.absolute-position-settings {
-    @apply col-span-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 p-4 bg-white border border-gray-200 rounded-md mt-4;
-}
-
-/* 操作按鈕區域 */
-.settings-actions {
-    @apply flex justify-end gap-4 pt-6 border-t border-gray-200;
-}
-
-/* 響應式設計 */
-@media (max-width: 768px) {
-    .settings-container {
-        @apply p-4 m-4;
-    }
-    
-    .settings-actions {
-        @apply flex-col;
-    }
-}
-
-/* 動畫效果 */
-.settings-section {
-    animation: fadeInUp 0.5s ease-out;
-}
-
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* 表單驗證狀態 */
-.form-input.ng-invalid.ng-touched,
-.form-select.ng-invalid.ng-touched {
-    @apply border-red-500 ring-2 ring-red-500 ring-opacity-20;
-}
-
-.form-input.ng-valid.ng-touched,
-.form-select.ng-valid.ng-touched {
-    @apply border-green-500;
-}
-
-/* 載入狀態 */
-.settings-form.loading {
-    @apply pointer-events-none opacity-70;
-}
-
-.settings-form.loading::before {
-    @apply content-[''] absolute inset-0 bg-white bg-opacity-80 z-10;
-}
+  

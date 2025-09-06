@@ -1,15 +1,23 @@
 .viewer-wrapper {
-  @apply flex flex-col items-center gap-5 spacing-section;
+    @apply flex flex-col items-center gap-2 spacing-section;
 }
 
 .status-message {
-  @apply status-info text-center min-h-5;
+    @apply status-info text-center min-h-5;
+}
+
+.load-time {
+    @apply px-4 py-2 bg-green-600 flex text-green-100 rounded-md font-medium text-sm;
+}
+
+.load-time span {
+    margin: auto;
 }
 
 .image-counter {
-  @apply px-4 py-2 bg-gray-500 text-white rounded-md font-medium min-w-20 text-center;
+    @apply px-4 py-2 bg-gray-500 text-white rounded-md font-medium min-w-20 text-center;
 }
 
 #openseadragon-container {
-  @apply w-[800px] h-[600px] border-2 border-gray-300 rounded-lg shadow-medium;
+    @apply w-[500px] h-[300px] border-2 border-gray-300 rounded-lg shadow-medium;
 }

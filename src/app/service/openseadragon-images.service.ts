@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, from, forkJoin, of } from 'rxjs';
-import { map, catchError, switchMap } from 'rxjs/operators';
+import { BehaviorSubject } from 'rxjs';
 import { IOpenSeadragonImages } from '../model/openSeadragon-images';
 
 @Injectable({
@@ -10,48 +9,32 @@ export class OpenSeadragonImagesService {
     private defaultImages: IOpenSeadragonImages[] = [
         {
             type: 'image',
-            url: 'assets/images/sample-image.jpg',
-            name: '範例圖1'
+            url: 'https://upload.wikimedia.org/wikipedia/commons/f/ff/Pizigani_1367_Chart_10MB.jpg',
+            name: '14世紀海圖',
+            description: '2MB'
         },
         {
             type: 'image',
-            url: 'assets/images/wikimedia.jpg',
-            name: '範例圖3'
+            url: 'assets/images/M101.jpg',
+            name: '風車星系 M101',
+            description: '65MB'
+        },
+        {
+            type: 'dzi',
+            url: 'assets/dzi/M101.dzi',
+            name: '風車星系 M101 (DZI瓦片)',
+            description: '65MB - 瓦片載入，快速縮放'
         }
     ];
 
-    private imagesSubject = new BehaviorSubject<IOpenSeadragonImages[]>([]);
+    private imagesSubject = new BehaviorSubject<IOpenSeadragonImages[]>(this.defaultImages);
     private selectedIndexSubject = new BehaviorSubject<number>(0);
 
     images$ = this.imagesSubject.asObservable();
     selectedIndex$ = this.selectedIndexSubject.asObservable();
 
-    constructor() {
-        this.initializeImages();
-    }
+    constructor() {}
 
-    private initializeImages() {
-        const imageObservables = this.defaultImages.map(image => 
-            this.getImageSize(image.url).pipe(
-                map(size => ({ ...image, size }))
-            )
-        );
-
-        forkJoin(imageObservables).subscribe(imagesWithSize => {
-            this.imagesSubject.next(imagesWithSize);
-        });
-    }
-
-    private getImageSize(url: string) {
-        return from(fetch(url)).pipe(
-            switchMap(response => from(response.blob())),
-            map(blob => blob.size),
-            catchError(error => {
-                console.warn(`無法獲取圖片大小: ${url}`, error);
-                return of(0);
-            })
-        );
-    }
 
     selectImage(index: number) {
         this.selectedIndexSubject.next(index);

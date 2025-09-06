@@ -1,23 +1,7 @@
 <div class="viewer-wrapper">
-    <div class="btn-group">
-        <button class="btn btn-green" (click)="goToPreviousImage()" [disabled]="currentImageIndex <= 0">上一張</button>
-        <span class="image-counter">
-            {{ currentImageIndex + 1 }} / {{ images.length }}
-        </span>
-        <button class="btn btn-green" (click)="goToNextImage()" [disabled]="currentImageIndex >= images.length - 1">下一張</button>
-        <button class="btn btn-green" (click)="goToIndexImage(0)" [disabled]="images.length === 0">第一張</button>
-        <button class="btn btn-green" (click)="goToIndexImage(images.length - 1)" [disabled]="images.length === 0">最後一張</button>
-    </div>
     <div id="openseadragon-container"></div>
     <div class="flex flex-row justify-between gap-2">
         <div class="status-message">{{ statusMessage }}</div>
-        <button type="button" class="btn btn-blue" (click)="onToggleSetting()">設定</button>
-    </div>
-    <div class="btn-group">
-        <button class="btn btn-blue" (click)="closeImage()">關閉圖片</button>
-        <button class="btn btn-blue" (click)="toggleFullPage()">切換全頁</button>
-        <button class="btn btn-blue" (click)="zoomIn()">放大</button>
-        <button class="btn btn-blue" (click)="zoomOut()">縮小</button>
-        <button class="btn btn-blue" (click)="goHome()">回到原點</button>
+        <div class="load-time" *ngIf="loadTime"><span>載入時間: {{ loadTime }}ms</span></div>
     </div>
 </div>

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, NgZone, Output, EventEmitter, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, NgZone, inject } from '@angular/core';
 import OpenSeadragon from 'openseadragon';
 import { Subscription } from 'rxjs';
 import { filter, take, switchMap } from 'rxjs/operators';
@@ -6,22 +6,26 @@ import { OpenSeadragonImagesService } from '../../../service/openseadragon-image
 import { OpenSeadragonSettingService } from '../../../service/openseadragon-setting.service';
 import { IOpenSeadragonImages } from '../../../model/openSeadragon-images';
 import { IOpenSeadragonSettings } from '../../../model/openSeadragon-setting';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-contrast-openseadragon',
   templateUrl: './openseadragon.component.html',
   styleUrls: ['./openseadragon.component.css'],
+  imports: [CommonModule],
   standalone: true
 })
 export class ContrastOpenseadragonComponent implements OnInit, OnDestroy {
-  @Output() toggleSetting = new EventEmitter<void>();
   private imagesService = inject(OpenSeadragonImagesService);
   private settingService = inject(OpenSeadragonSettingService);
   private viewer: OpenSeadragon.Viewer | null = null;
   private subscription = new Subscription();
-  statusMessage: string = '初始化中...';
   images: IOpenSeadragonImages[] = [];
   currentImageIndex: number = 0;
+  statusMessage: string = '初始化中...';
+
+  loadTime: number = 0;
+  private loadStartTime: number = 0;
 
   constructor(private ngZone: NgZone) { }
 
@@ -39,17 +43,21 @@ export class ContrastOpenseadragonComponent implements OnInit, OnDestroy {
         this.ngZone.runOutsideAngular(() => {
           this.initializeViewer(settings);
         });
+
+        this.subscription.add(
+          this.imagesService.selectedIndex$.subscribe(index => {
+            this.currentImageIndex = index;
+            if (this.viewer && this.images.length > 0) {
+              this.loadTime = 0;
+              this.loadStartTime = 0;
+              this.goToImage(index);
+            }
+          })
+        );
       })
     );
 
-    this.subscription.add(
-      this.imagesService.selectedIndex$.subscribe(index => {
-        this.currentImageIndex = index;
-        if (this.viewer && this.images.length > 0) {
-          this.goToImage(index);
-        }
-      })
-    );
+    
   }
 
   ngOnDestroy() {
@@ -62,7 +70,7 @@ export class ContrastOpenseadragonComponent implements OnInit, OnDestroy {
       id: "openseadragon-container",
       prefixUrl: "assets/openseadragon/images/",
       tileSources: [],
-      sequenceMode: true,
+      sequenceMode: false,
       showReferenceStrip: false,
       drawer: 'canvas',
       contextOptions: {
@@ -73,73 +81,60 @@ export class ContrastOpenseadragonComponent implements OnInit, OnDestroy {
 
     this.viewer.addHandler('open', () => {
       this.ngZone.run(() => {
-        this.statusMessage = `圖片已載入，共 ${this.images.length} 張`;
+        this.loadStartTime = performance.now();
+        this.statusMessage = `OpenSeadragon View Ready!`;
       });
     });
 
-    this.viewer.open(this.images.map(img => ({
-      type: img.type,
-      url: img.url
-    })));
-  }
+    this.viewer.addHandler('open-failed', () => {
+      this.ngZone.run(() => {
+        this.statusMessage = 'OpenSeadragon View Failed!';
+      });
+    });
 
-  onToggleSetting() {
-    this.toggleSetting.emit();
-  }
+    this.viewer.addHandler('tile-loaded', () => {
+      this.ngZone.run(() => {
+        this.loadTime = Math.round(performance.now() - this.loadStartTime);
+        this.statusMessage = `OpenSeadragon 載入完成`;
+      });
+    });
 
-  // Events
-  closeImage() {
-    if (this.viewer) {
-      this.viewer.close();
-    }
-  }
+    this.viewer.addHandler('page', () => {
+      this.ngZone.run(() => {
+        this.statusMessage = `切換到 ${this.images[this.currentImageIndex].name}`;
+      });
+    });
 
-  toggleFullPage() {
-    if (this.viewer) {
-      this.viewer.setFullPage(!this.viewer.isFullPage());
-    }
-  }
+    this.viewer.addHandler('tile-load-failed', () => {
+      this.ngZone.run(() => {
+        this.statusMessage = 'OpenSeadragon 載入失敗';
+      });
+    });
 
-  zoomIn() {
-    if (this.viewer) {
-      this.viewer.viewport.zoomBy(1.2);
-    }
-  }
-
-  zoomOut() {
-    if (this.viewer) {
-      this.viewer.viewport.zoomBy(0.8);
-    }
-  }
-
-  goHome() {
-    if (this.viewer) {
-      this.viewer.viewport.goHome();
-    }
-  }
-
-  // 序列控制方法
-  goToNextImage() {
-    if (this.viewer && this.currentImageIndex < this.images.length - 1) {
-      const nextIndex = this.currentImageIndex + 1;
-      this.imagesService.selectImage(nextIndex);
-    }
-  }
-
-  goToPreviousImage() {
-    if (this.viewer && this.currentImageIndex > 0) {
-      const prevIndex = this.currentImageIndex - 1;
-      this.imagesService.selectImage(prevIndex);
-    }
-  }
-
-  goToIndexImage(pageIndex: number) {
-    this.imagesService.selectImage(pageIndex);
+    this.viewer.addHandler('close', () => {
+      this.ngZone.run(() => {
+        this.statusMessage = `OpenSeadragon View Closed!`;
+      });
+    });
   }
 
   goToImage(pageIndex: number) {
     if (this.viewer && pageIndex >= 0 && pageIndex < this.images.length) {
-      this.viewer.goToPage(pageIndex);
+      this.viewer.close();
+
+      setTimeout(() => {
+        if (this.images[pageIndex].type === 'image') {
+          this.viewer?.open({
+            type: this.images[pageIndex].type,
+            url: this.images[pageIndex].url
+          });
+        }
+
+        if (this.images[pageIndex].type === 'dzi') {
+          this.viewer?.open(this.images[pageIndex].url);
+        }
+        
+      }, 200);
     }
   }
 }

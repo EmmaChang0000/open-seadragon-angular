@@ -4,14 +4,13 @@ import { Subscription, combineLatest } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { OpenSeadragonImagesService } from '../../service/openseadragon-images.service';
 import { IOpenSeadragonImages } from '../../model/openSeadragon-images';
-import { FileSizePipe } from '../../pipes/file-size.pipe';
 
 @Component({
     selector: 'app-shared-images',
     templateUrl: './images.component.html',
     styleUrls: ['./images.component.css'],
     standalone: true,
-    imports: [CommonModule, FileSizePipe]
+    imports: [CommonModule]
 })
 
 export class SharedImagesComponent implements OnInit, OnDestroy {

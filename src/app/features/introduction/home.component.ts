@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
     selector: 'app-introduction-home',
     standalone: true,
     template: `
-        <iframe src="https://gamma.app/embed/j53bx14syymzqyo?mode=present#card-mtrq9txumzl3n6m" style="width: 100vh; height: 100vh;" allow="fullscreen" title="OpenSeadragon 函式庫介紹"></iframe>
+        <iframe src="https://gamma.app/embed/jzxxz1b0wjne40p?mode=present#card-v6jb1grh7xy8zj0" style="width: 100%; height: 100vh;" allow="fullscreen" title="OpenSeadragon 函式庫介紹"></iframe>
     `
 })
 

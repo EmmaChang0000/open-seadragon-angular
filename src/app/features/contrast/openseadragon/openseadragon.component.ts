@@ -24,24 +24,22 @@ export class ContrastOpenseadragonComponent implements OnInit, OnDestroy {
   currentImageIndex: number = 0;
   statusMessage: string = '初始化中...';
 
-  loadTime: number = 0;
-  private loadStartTime: number = 0;
-  private isFirstLoad: boolean = true;
-  private tilesLoaded: number = 0;
-  private loadingTimeout: any = null;
+  loadTime: number = 0; // 載入時間
+  private loadStartTime: number = 0; // 載入開始時間
+  private isLoading: boolean = false; // 是否正在載入
+  private tilesLoaded: number = 0; // 載入的瓦片數
+  private loadingTimeout: any = null; // 載入超時時間
 
   constructor(private ngZone: NgZone) { }
 
   ngOnInit() {
-    this.subscription.add(
-      this.imagesService.images$.pipe(
-        filter(images => images.length > 0),
-        take(1)
-      ).subscribe(images => {
-        this.images = images;
-        this.setupViewerSubscription();
-      })
-    );
+    this.imagesService.images$.pipe(
+      filter(images => images.length > 0),
+      take(1)
+    ).subscribe(images => {
+      this.images = images;
+      this.setupViewerSubscription();
+    })
   }
 
   private setupViewerSubscription() {
@@ -62,7 +60,6 @@ export class ContrastOpenseadragonComponent implements OnInit, OnDestroy {
         });
         
         if (this.viewer && this.images.length > 0) {
-          this.resetLoadingState();
           this.goToImage(selectedIndex);
         }
       })
@@ -90,8 +87,6 @@ export class ContrastOpenseadragonComponent implements OnInit, OnDestroy {
 
     this.viewer.addHandler('open', () => {
       this.ngZone.run(() => {
-        this.loadStartTime = performance.now();
-        this.isFirstLoad = true;
         this.statusMessage = `OpenSeadragon View Ready!`;
       });
     });
@@ -105,21 +100,22 @@ export class ContrastOpenseadragonComponent implements OnInit, OnDestroy {
     this.viewer.addHandler('tile-loaded', () => {
       this.tilesLoaded++;
       this.ngZone.run(() => {
-        if (this.isFirstLoad) {
+        if (this.isLoading && this.loadStartTime > 0) {
           const currentTime = Math.round(performance.now() - this.loadStartTime);
           this.statusMessage = `載入中... 瓦片 ${this.tilesLoaded} (${currentTime}ms)`;
           
+          // 防抖動機制：每次有新瓦片載入時，重置計時器
           if (this.loadingTimeout) {
             clearTimeout(this.loadingTimeout);
+            this.loadingTimeout = null;
           }
           
+          // 設置 500ms 倒數計時，如果這段時間內沒有新瓦片載入，就認為載入完成
           this.loadingTimeout = setTimeout(() => {
-            if (this.isFirstLoad) {
-              this.loadTime = Math.round(performance.now() - this.loadStartTime);
-              this.statusMessage = `OpenSeadragon 載入完成`;
-              this.isFirstLoad = false;
+            if (this.isLoading) {
+              this.completeLoading();
             }
-          }, 300);
+          }, 500);
         }
       });
     });
@@ -132,7 +128,8 @@ export class ContrastOpenseadragonComponent implements OnInit, OnDestroy {
 
     this.viewer.addHandler('tile-load-failed', () => {
       this.ngZone.run(() => {
-        this.statusMessage = 'OpenSeadragon 載入失敗';
+        this.statusMessage = 'OpenSeadragon 瓦片載入失敗';
+        this.completeLoading();
       });
     });
 
@@ -146,11 +143,25 @@ export class ContrastOpenseadragonComponent implements OnInit, OnDestroy {
   private resetLoadingState() {
     this.loadTime = 0;
     this.loadStartTime = 0;
-    this.isFirstLoad = true;
+    this.isLoading = false;
     this.tilesLoaded = 0;
+    
     if (this.loadingTimeout) {
       clearTimeout(this.loadingTimeout);
       this.loadingTimeout = null;
+    }
+  }
+
+  private completeLoading() {
+    if (this.isLoading && this.loadStartTime > 0) {
+      this.loadTime = Math.round(performance.now() - this.loadStartTime);
+      this.statusMessage = `OpenSeadragon 載入完成 (${this.tilesLoaded} 個瓦片)`;
+      this.isLoading = false;
+      
+      if (this.loadingTimeout) {
+        clearTimeout(this.loadingTimeout);
+        this.loadingTimeout = null;
+      }
     }
   }
 
@@ -158,9 +169,13 @@ export class ContrastOpenseadragonComponent implements OnInit, OnDestroy {
     if (this.viewer && pageIndex >= 0 && pageIndex < this.images.length) {
       this.resetLoadingState();
       this.statusMessage = '準備載入...';
-      
       this.viewer.close();
+      
       setTimeout(() => {
+        this.isLoading = true;
+        this.loadStartTime = performance.now();
+        this.tilesLoaded = 0;
+
         if (this.images[pageIndex].type === 'image') {
           this.viewer?.open({
             type: this.images[pageIndex].type,

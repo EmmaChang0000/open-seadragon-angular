@@ -6,12 +6,11 @@
                 <p>載入中...</p>
             </div>
             <img 
-                *ngIf="showImage"
-                [src]="images[currentImageIndex].url" 
+                *ngIf="showImage && images[useIndex]"
+                [src]="images[useIndex].url" 
                 style="width: auto; height: 300px; margin: 0 auto;" 
                 alt="測試圖片"
                 (load)="onImageLoaded()"
-                (loadstart)="onImageLoadStart()"
                 (error)="onImageError()"
                 [style.display]="isLoading ? 'none' : 'block'">
         </div>

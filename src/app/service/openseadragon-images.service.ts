@@ -10,7 +10,7 @@ export class OpenSeadragonImagesService {
         {
             type: 'image',
             url: 'https://upload.wikimedia.org/wikipedia/commons/f/ff/Pizigani_1367_Chart_10MB.jpg',
-            name: '14世紀海圖 (連結)',
+            name: '海圖 (外部連結)',
             description: '2MB'
         },
         {
@@ -28,7 +28,7 @@ export class OpenSeadragonImagesService {
         {
             type: 'dzi',
             url: 'assets/dzi/galaxy.dzi',
-            name: '風車星系 (DZI瓦片)',
+            name: '風車星系 (dzi)',
             description: '65MB'
         }
     ];

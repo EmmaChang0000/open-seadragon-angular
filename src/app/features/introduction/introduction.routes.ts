@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { IntroductionHomeComponent } from './home.component';
+import { IntroductionHomeComponent } from './home/home.component';
 
 export const INTRODUCTION_ROUTES: Routes = [
   {

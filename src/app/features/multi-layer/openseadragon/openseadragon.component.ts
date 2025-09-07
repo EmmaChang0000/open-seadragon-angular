@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, NgZone, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, NgZone, inject, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import OpenSeadragon from 'openseadragon';
@@ -7,18 +7,13 @@ import { OpenSeadragonSettingService } from '../../../service/openseadragon-sett
 import { IOpenSeadragonImages } from '../../../model/openSeadragon-images';
 import { Subscription } from 'rxjs';
 import { filter, take } from 'rxjs/operators';
+import { IOpenSeadragonSettings } from '../../../model/openSeadragon-setting';
 
 interface LayerControl {
   name: string;
   opacity: number;
   visible: boolean;
   imageData: IOpenSeadragonImages;
-}
-
-interface Scenario {
-  name: string;
-  description: string;
-  layers: IOpenSeadragonImages[];
 }
 
 @Component({
@@ -29,117 +24,76 @@ interface Scenario {
   styleUrls: ['./openseadragon.component.css']
 })
 export class MultiLayerOpenseadragonComponent implements OnInit, OnDestroy {
+  @Output() toggleSetting = new EventEmitter<void>();
   private imagesService = inject(OpenSeadragonImagesService);
   private settingService = inject(OpenSeadragonSettingService);
+  private viewer: OpenSeadragon.Viewer | null = null;
   private subscription = new Subscription();
-
-  viewer: OpenSeadragon.Viewer | null = null;
-  currentScenario = 0;
-  currentLayers: LayerControl[] = [];
+  images: IOpenSeadragonImages[] = [];
   statusMessage: string = '初始化中...';
-  availableImages: IOpenSeadragonImages[] = [];
+  currentLayers: LayerControl[] = [];
 
-  scenarios: Scenario[] = [];
-
-  constructor(private ngZone: NgZone) {}
+  constructor(private ngZone: NgZone) { }
 
   ngOnInit() {
-    // 取得可用的圖片資料
     this.imagesService.images$.pipe(
       filter(images => images.length > 0),
       take(1)
     ).subscribe(images => {
-      this.availableImages = images;
-      this.initializeScenarios();
-      this.initViewer();
-      this.loadScenario(0);
+      this.images = images;
+      this.setupViewerSubscription();
     });
   }
 
+  private setupViewerSubscription() {
+    this.subscription.add(
+      this.settingService.settings$.subscribe((settings) => {
+        if (this.viewer) this.viewer.destroy();
+        this.ngZone.runOutsideAngular(() => {
+          this.initializeViewer(settings);
+        });
+      })
+    );
+  }
+
   ngOnDestroy() {
-    if (this.viewer) {
-      this.viewer.destroy();
-    }
+    if (this.viewer) this.viewer.destroy();
     this.subscription.unsubscribe();
   }
 
-  private initializeScenarios() {
-    // 根據可用圖片創建場景
-    const images = this.availableImages;
-    
-    this.scenarios = [
-      {
-        name: '🏥 醫學影像對比',
-        description: '比較不同時期的掃描結果',
-        layers: images.slice(0, 2) // 取前兩張圖片
-      },
-      {
-        name: '🗺️ 地圖資料疊加',
-        description: '衛星圖 + 道路網絡 + 建築輪廓',
-        layers: images.slice(0, Math.min(3, images.length)) // 取前三張圖片
-      },
-      {
-        name: '🎨 藝術修復比較',
-        description: '修復前後對比',
-        layers: images.slice(-2) // 取後兩張圖片
-      }
-    ];
-
-    // 確保每個場景至少有一張圖片
-    this.scenarios = this.scenarios.filter(scenario => scenario.layers.length > 0);
-  }
-
-  private initViewer() {
+  private initializeViewer(settings: IOpenSeadragonSettings) {
     this.ngZone.runOutsideAngular(() => {
       this.viewer = OpenSeadragon({
         id: "multi-layer-viewer",
         prefixUrl: "assets/openseadragon/images/",
-        
-        showNavigator: true,
-        showRotationControl: true,
-        showFullPageControl: true,
-        animationTime: 0.3,
-        blendTime: 0.1,
-        
+        tileSources: [],
         // 多層顯示的關鍵設定
         preserveViewport: true,
         sequenceMode: false,  // 重要：設為 false 才能疊加
-        
-        tileSources: []
+        ...settings as any
       });
 
-      // 監聽圖層載入完成事件
       this.viewer.addHandler('open', () => {
         this.ngZone.run(() => {
-          this.statusMessage = 'OpenSeadragon 多層檢視器準備完成！';
+          this.statusMessage = 'OpenSeadragon View Ready!';
           this.updateLayerControls();
         });
       });
 
       this.viewer.addHandler('open-failed', () => {
         this.ngZone.run(() => {
-          this.statusMessage = 'OpenSeadragon 載入失敗！';
+          this.statusMessage = 'OpenSeadragon View Failed!';
         });
       });
 
-      this.viewer.addHandler('tile-loaded', () => {
-        this.ngZone.run(() => {
-          this.statusMessage = '瓦片載入中...';
-        });
-      });
+      this.loadScenario();
     });
   }
 
-  loadScenario(index: number) {
-    if (!this.scenarios[index] || !this.viewer) return;
-
-    this.currentScenario = index;
-    const scenario = this.scenarios[index];
-    
-    this.statusMessage = `載入場景: ${scenario.name}`;
-    
-    // 準備圖層資料源
-    const tileSources = scenario.layers.map(layer => {
+  loadScenario() {
+    if (!this.viewer) return;
+    const layers = this.images.slice(0, 2);
+    const tileSources = layers.map(layer => {
       if (layer.type === 'dzi') {
         return layer.url;
       } else {
@@ -150,22 +104,19 @@ export class MultiLayerOpenseadragonComponent implements OnInit, OnDestroy {
       }
     });
 
-    // 載入多個圖層
-    this.viewer.open(tileSources);
-    
-    // 初始化圖層控制狀態
-    this.currentLayers = scenario.layers.map((layer, i) => ({
+    this.currentLayers = layers.map((layer, i) => ({
       name: layer.name,
-      opacity: i === 0 ? 100 : 70, // 底層 100%，其他層 70%
+      opacity: i === 0 ? 100 : 70,
       visible: true,
       imageData: layer
     }));
+
+    this.viewer.open(tileSources);
   }
 
   private updateLayerControls() {
     if (!this.viewer) return;
 
-    // 確保 OpenSeadragon 的圖層狀態與控制介面同步
     for (let i = 0; i < this.currentLayers.length; i++) {
       const item = this.viewer.world.getItemAt(i);
       if (item) {
@@ -179,7 +130,7 @@ export class MultiLayerOpenseadragonComponent implements OnInit, OnDestroy {
 
     const opacity = parseInt(event.target.value);
     this.currentLayers[layerIndex].opacity = opacity;
-    
+
     const item = this.viewer.world.getItemAt(layerIndex);
     if (item) {
       item.setOpacity(opacity / 100);
@@ -193,53 +144,14 @@ export class MultiLayerOpenseadragonComponent implements OnInit, OnDestroy {
 
     const layer = this.currentLayers[layerIndex];
     layer.visible = !layer.visible;
-    
+
     const item = this.viewer.world.getItemAt(layerIndex);
     if (item) {
       item.setOpacity(layer.visible ? layer.opacity / 100 : 0);
     }
-
-    this.statusMessage = `${layer.visible ? '顯示' : '隱藏'} ${layer.name}`;
   }
 
-  // 快速預設方法
-  presetComparison() {
-    this.currentLayers.forEach((layer, i) => {
-      layer.opacity = 50;
-      layer.visible = true;
-      const item = this.viewer?.world.getItemAt(i);
-      if (item) item.setOpacity(0.5);
-    });
-    this.statusMessage = '已套用對比模式 - 所有圖層 50% 透明';
-  }
-
-  presetOnionSkin() {
-    this.currentLayers.forEach((layer, i) => {
-      layer.opacity = i === 0 ? 100 : 30;
-      layer.visible = true;
-      const item = this.viewer?.world.getItemAt(i);
-      if (item) item.setOpacity(layer.opacity / 100);
-    });
-    this.statusMessage = '已套用洋蔥皮模式 - 底層 100%，其他層 30%';
-  }
-
-  presetShowAll() {
-    this.currentLayers.forEach((layer, i) => {
-      layer.opacity = 70;
-      layer.visible = true;
-      const item = this.viewer?.world.getItemAt(i);
-      if (item) item.setOpacity(0.7);
-    });
-    this.statusMessage = '已顯示所有圖層 - 透明度 70%';
-  }
-
-  presetShowBottom() {
-    this.currentLayers.forEach((layer, i) => {
-      layer.opacity = i === 0 ? 100 : 0;
-      layer.visible = i === 0;
-      const item = this.viewer?.world.getItemAt(i);
-      if (item) item.setOpacity(i === 0 ? 1 : 0);
-    });
-    this.statusMessage = '只顯示底層圖片';
+  onToggleSetting() {
+    this.toggleSetting.emit();
   }
 }

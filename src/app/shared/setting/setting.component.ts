@@ -1,19 +1,19 @@
 import { Component, EventEmitter, inject, OnDestroy, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { OpenSeadragonSettingService } from '../../../service/openseadragon-setting.service';
-import { IOpenSeadragonSettings } from '../../../model/openSeadragon-setting';
+import { OpenSeadragonSettingService } from '../../service/openseadragon-setting.service';
+import { IOpenSeadragonSettings } from '../../model/openSeadragon-setting';
 import { Subscription } from 'rxjs';
 
 @Component({
-    selector: 'app-operate-setting',
+    selector: 'app-shared-setting',
     templateUrl: './setting.component.html',
     styleUrls: ['./setting.component.css'],
     standalone: true,
     imports: [ReactiveFormsModule, CommonModule]
 })
 
-export class OperateSettingComponent implements OnInit, OnDestroy {
+export class SharedSettingComponent implements OnInit, OnDestroy {
     @Output() toggleSetting = new EventEmitter<void>();
     private subscription = new Subscription();
     private openSeadragonSettingService = inject(OpenSeadragonSettingService);

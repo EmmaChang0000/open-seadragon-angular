@@ -19,6 +19,10 @@ export const routes: Routes = [
                 path: 'contrast',
                 loadChildren: () => import('./features/contrast/contrast.routes').then(m => m.CONTRAST_ROUTES)
             },
+            {
+                path: 'multi-layer',
+                loadChildren: () => import('./features/multi-layer/multi-layer.routes').then(m => m.MULTI_LAYER_ROUTES)
+            },
             { path: '', redirectTo: '/introduction', pathMatch: 'full' }
         ]
     }

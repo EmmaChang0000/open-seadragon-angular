@@ -1,0 +1,88 @@
+<div class="demo-container">
+    <h2 class="text-2xl font-bold text-center mb-6">🔀 OpenSeadragon 多層疊加展示</h2>
+
+    <!-- 場景選擇 -->
+    <div class="scenario-selector">
+        <button *ngFor="let scenario of scenarios; let i = index" (click)="loadScenario(i)"
+            [class.active]="currentScenario === i" class="scenario-btn">
+            {{ scenario.name }}
+        </button>
+    </div>
+
+    <!-- 控制面板 -->
+    <div class="controls" *ngIf="viewer">
+        <div class="layer-controls">
+            <h3 class="text-lg font-semibold mb-4">圖層控制</h3>
+
+            <div *ngFor="let layer of currentLayers; let i = index" class="layer-control">
+                <div class="layer-info">
+                    <span class="layer-name">{{ layer.name }}</span>
+                    <span class="layer-index">圖層 {{ i }}</span>
+                </div>
+
+                <div class="layer-actions">
+                    <!-- 透明度控制 -->
+                    <div class="opacity-control">
+                        <label class="block text-sm text-gray-600 mb-1">透明度: {{ layer.opacity }}%</label>
+                        <input type="range" min="0" max="100" [value]="layer.opacity"
+                            (input)="setLayerOpacity(i, $event)" class="opacity-slider w-full">
+                    </div>
+
+                    <!-- 顯示/隱藏 -->
+                    <button (click)="toggleLayerVisibility(i)" [class.visible]="layer.visible" class="visibility-btn">
+                        {{ layer.visible ? '👁️ 顯示' : '🚫 隱藏' }}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 快速預設 -->
+        <div class="presets">
+            <h3 class="text-lg font-semibold mb-4">快速預設</h3>
+            <div class="preset-buttons">
+                <button (click)="presetComparison()" class="preset-btn">
+                    🔀 對比模式 (50% 透明)
+                </button>
+                <button (click)="presetOnionSkin()" class="preset-btn">
+                    👻 洋蔥皮模式 (30% 透明)
+                </button>
+                <button (click)="presetShowAll()" class="preset-btn">
+                    👁️ 顯示全部
+                </button>
+                <button (click)="presetShowBottom()" class="preset-btn">
+                    ⬇️ 只顯示底層
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 檢視器 -->
+    <div id="multi-layer-viewer" class="viewer"></div>
+
+    <!-- 說明 -->
+    <div class="explanation">
+        <h3 class="text-lg font-semibold mb-4">💡 多層疊加的應用價值</h3>
+        <div class="value-points">
+            <div class="value-point">
+                <strong>🏥 醫學影像:</strong> 比較不同時期的掃描結果，追蹤病情變化
+            </div>
+            <div class="value-point">
+                <strong>🗺️ 地理資訊:</strong> 疊加不同類型的地圖資料，如地形、道路、建築
+            </div>
+            <div class="value-point">
+                <strong>🎨 藝術修復:</strong> 對比修復前後，或展示不同修復方案
+            </div>
+            <div class="value-point">
+                <strong>🏗️ 建築設計:</strong> 比較現狀與設計方案，或不同設計選項
+            </div>
+            <div class="value-point">
+                <strong>📊 數據可視化:</strong> 疊加不同時間或類型的數據圖層
+            </div>
+        </div>
+    </div>
+
+    <!-- 狀態顯示 -->
+    <div class="status-bar">
+        <span class="text-sm text-gray-600">狀態: {{ statusMessage }}</span>
+    </div>
+</div>

@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ContrastOpenseadragonComponent } from './openseadragon/openseadragon.component';
 import { ContrastTraditionComponent } from './tradition/tradition.component';
 import { SharedImagesComponent } from '../../shared/images/images.component';
+import { ContrastOpenseadragonComponent } from './openseadragon/openseadragon.component';
 
 @Component({
   selector: 'app-contrast-layout',
@@ -13,7 +13,7 @@ import { SharedImagesComponent } from '../../shared/images/images.component';
     <div class="flex flex-row flex-1">
       <app-shared-images class="flex-[0_0_200px] border-r border-[#333]"></app-shared-images>
       <div class="flex-1 flex">
-        <div class="flex-1 border-r border-[#333]">
+        <div class="flex-1 border-r border-dashed border-[#333]">
           <div class="p-2 bg-blue-600 text-white text-center font-bold">OpenSeadragon</div>
           <app-contrast-openseadragon class="h-full"></app-contrast-openseadragon>
         </div>

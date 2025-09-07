@@ -6,14 +6,14 @@ import { IOpenSeadragonSettings } from '../../../model/openSeadragon-setting';
 import { Subscription } from 'rxjs';
 
 @Component({
-    selector: 'app-base-setting',
+    selector: 'app-operate-setting',
     templateUrl: './setting.component.html',
     styleUrls: ['./setting.component.css'],
     standalone: true,
     imports: [ReactiveFormsModule, CommonModule]
 })
 
-export class BaseSettingComponent implements OnInit, OnDestroy {
+export class OperateSettingComponent implements OnInit, OnDestroy {
     @Output() toggleSetting = new EventEmitter<void>();
     private subscription = new Subscription();
     private openSeadragonSettingService = inject(OpenSeadragonSettingService);

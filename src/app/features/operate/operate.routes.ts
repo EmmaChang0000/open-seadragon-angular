@@ -1,10 +1,10 @@
 import { Routes } from '@angular/router';
-import { BaseLayoutComponent } from './base-layout.component';
+import { OperateLayoutComponent } from './operate-layout.component';
 
-export const BASE_ROUTES: Routes = [
+export const OPERATE_ROUTES: Routes = [
   {
     path: 'openseadragon',
-    component: BaseLayoutComponent
+    component: OperateLayoutComponent
   },
   {
     path: '',

@@ -1,4 +1,3 @@
-// src/app/app.routes.ts
 import { Routes } from '@angular/router';
 import { MainLayoutComponent } from './layout/main-layout.component';
 import { INTRODUCTION_ROUTES } from './features/introduction/introduction.routes';
@@ -13,8 +12,8 @@ export const routes: Routes = [
                 children: INTRODUCTION_ROUTES
             },
             {
-                path: 'base',
-                loadChildren: () => import('./features/base/base.routes').then(m => m.BASE_ROUTES)
+                path: 'operate',
+                loadChildren: () => import('./features/operate/operate.routes').then(m => m.OPERATE_ROUTES)
             },
             {
                 path: 'contrast',

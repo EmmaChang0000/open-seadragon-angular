@@ -8,12 +8,12 @@ import { IOpenSeadragonImages } from '../../../model/openSeadragon-images';
 import { IOpenSeadragonSettings } from '../../../model/openSeadragon-setting';
 
 @Component({
-  selector: 'app-base-openseadragon',
+  selector: 'app-operate-openseadragon',
   templateUrl: './openseadragon.component.html',
   styleUrls: ['./openseadragon.component.css'],
   standalone: true
 })
-export class BaseOpenseadragonComponent implements OnInit, OnDestroy {
+export class OperateOpenseadragonComponent implements OnInit, OnDestroy {
   @Output() toggleSetting = new EventEmitter<void>();
   private imagesService = inject(OpenSeadragonImagesService);
   private settingService = inject(OpenSeadragonSettingService);

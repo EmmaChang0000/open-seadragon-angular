@@ -1,5 +1,6 @@
 .images-container {
-  @apply spacing-content bg-yellow-500 h-full w-full;
+  @apply spacing-content h-full w-full;
+  background-color: transparent;
 }
 
 .images-list {

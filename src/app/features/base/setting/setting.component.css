@@ -1,5 +1,6 @@
 .settings-container {
-    @apply spacing-content bg-yellow-500 h-screen overflow-auto flex flex-col;
+    @apply spacing-content h-screen overflow-auto flex flex-col;
+    background-color: transparent;
 }
 
 .settings-form {

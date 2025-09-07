@@ -10,20 +10,26 @@ export class OpenSeadragonImagesService {
         {
             type: 'image',
             url: 'https://upload.wikimedia.org/wikipedia/commons/f/ff/Pizigani_1367_Chart_10MB.jpg',
-            name: '14世紀海圖',
+            name: '14世紀海圖 (連結)',
             description: '2MB'
         },
         {
             type: 'image',
-            url: 'assets/images/M101.jpg',
-            name: '風車星系 M101',
+            url: 'assets/images/art.jpg',
+            name: '藝術圖 (本地)',
+            description: '10.87MB'
+        },
+        {
+            type: 'image',
+            url: 'assets/images/galaxy.jpg',
+            name: '風車星系 (本地)',
             description: '65MB'
         },
         {
             type: 'dzi',
-            url: 'assets/dzi/M101.dzi',
-            name: '風車星系 M101 (DZI瓦片)',
-            description: '65MB - 瓦片載入，快速縮放'
+            url: 'assets/dzi/galaxy.dzi',
+            name: '風車星系 (DZI瓦片)',
+            description: '65MB'
         }
     ];
 

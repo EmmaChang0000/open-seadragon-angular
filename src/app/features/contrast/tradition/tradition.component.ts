@@ -20,9 +20,10 @@ export class ContrastTraditionComponent implements OnInit, OnDestroy {
     currentImageIndex: number = 0;
     statusMessage: string = '初始化中...';
 
+    private loadStartTime: number = 0;
     isLoading: boolean = false;
     loadTime: number = 0;
-    private loadStartTime: number = 0;
+    showImage: boolean = true;
 
     ngOnInit() {
         this.subscription.add(
@@ -34,18 +35,15 @@ export class ContrastTraditionComponent implements OnInit, OnDestroy {
                     return this.imagesService.selectedIndex$;
                 })
             ).subscribe(currentImageIndex => {
-                this.currentImageIndex = currentImageIndex;
-                const currentImg = this.images[currentImageIndex];
-                
                 this.resetLoadingState();
+                let index = currentImageIndex;
+                if (this.images[currentImageIndex].type !== 'image') {
+                    index = currentImageIndex-1;
+                    this.reloadSameImage();
+                } 
                 
-                if (currentImg?.type === 'legacy-image-pyramid') {
-                    this.statusMessage = `${currentImg.name}: 瓦片格式 - IMG標籤不支援`;
-                } else {
-                    this.statusMessage = `切換到 ${currentImg.name}`;
-                    this.loadStartTime = performance.now();
-                    this.isLoading = true;
-                }
+                this.currentImageIndex = index;
+                this.statusMessage = `切換到 ${this.images[this.currentImageIndex].name}`;
             })
         );
     }
@@ -60,11 +58,17 @@ export class ContrastTraditionComponent implements OnInit, OnDestroy {
         this.isLoading = false;
     }
 
+    private reloadSameImage() {
+        this.showImage = false;
+        this.resetLoadingState();
+        setTimeout(() => {
+            this.showImage = true;
+        }, 0);
+    }
+
     onImageLoadStart() {
-        if (this.loadStartTime === 0) {
-            this.loadStartTime = performance.now();
-        } 
         this.isLoading = true;
+        this.loadStartTime = performance.now();
         this.statusMessage = '<img>開始載入圖片...';
     }
 

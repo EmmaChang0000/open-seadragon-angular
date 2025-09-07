@@ -10,9 +10,9 @@ import { SharedImagesComponent } from '../../shared/images/images.component';
   standalone: true,
   template: `
    <div class="flex flex-row">
-    <app-shared-images class="flex-[0_0_200px] border-r border-[#333]"></app-shared-images>
+    <app-shared-images class="flex-[0_0_250px] border-r border-[#333]"></app-shared-images>
     <app-base-openseadragon (toggleSetting)="toggleSetting()" class="flex-auto"></app-base-openseadragon>
-    <app-base-setting *ngIf="isOpenSetting" (toggleSetting)="toggleSetting()" class="flex-[0_0_350px] border-l border-[#333]"></app-base-setting>
+    <app-base-setting *ngIf="isOpenSetting" (toggleSetting)="toggleSetting()" class="flex-[0_0_300px] border-l border-[#333]"></app-base-setting>
    </div>
   `
 })

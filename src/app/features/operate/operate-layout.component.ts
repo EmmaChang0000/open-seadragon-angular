@@ -12,7 +12,7 @@ import { SharedImagesComponent } from '../../shared/images/images.component';
    <div class="flex flex-row">
     <app-shared-images class="flex-[0_0_250px] border-r border-[#333]"></app-shared-images>
     <app-operate-openseadragon (toggleSetting)="toggleSetting()" class="flex-auto"></app-operate-openseadragon>
-    <app-operate-setting *ngIf="isOpenSetting" (toggleSetting)="toggleSetting()" class="flex-[0_0_300px] border-l border-[#333]"></app-operate-setting>
+    <app-operate-setting *ngIf="isOpenSetting" (toggleSetting)="toggleSetting()" class="flex-[0_0_300px] border-l border-dashed border-[#333]"></app-operate-setting>
    </div>
   `
 })

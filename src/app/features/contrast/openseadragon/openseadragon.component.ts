@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, NgZone, inject } from '@angular/core';
 import OpenSeadragon from 'openseadragon';
 import { Subscription, combineLatest } from 'rxjs';
-import { filter, take, switchMap, distinctUntilChanged } from 'rxjs/operators';
+import { filter, take, distinctUntilChanged } from 'rxjs/operators';
 import { OpenSeadragonImagesService } from '../../../service/openseadragon-images.service';
 import { OpenSeadragonSettingService } from '../../../service/openseadragon-setting.service';
 import { IOpenSeadragonImages } from '../../../model/openSeadragon-images';

@@ -9,7 +9,7 @@ import { ContrastOpenseadragonComponent } from './openseadragon/openseadragon.co
   imports: [CommonModule, ContrastOpenseadragonComponent, ContrastTraditionComponent, SharedImagesComponent],
   standalone: true,
   template: `
-   <div class="flex flex-col h-screen">
+   <div class="flex flex-col h-screen w-screen">
     <div class="flex flex-row flex-1">
       <app-shared-images class="flex-[0_0_200px] border-r border-[#333]"></app-shared-images>
       <div class="flex-1 flex">

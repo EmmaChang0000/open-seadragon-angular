@@ -3,10 +3,11 @@ import { CommonModule } from '@angular/common';
 import { ContrastTraditionComponent } from './tradition/tradition.component';
 import { SharedImagesComponent } from '../../shared/images/images.component';
 import { ContrastOpenseadragonComponent } from './openseadragon/openseadragon.component';
+import { NavigationArrowsComponent } from '../../shared/navigation-arrows/navigation-arrows.component';
 
 @Component({
   selector: 'app-contrast-layout',
-  imports: [CommonModule, ContrastOpenseadragonComponent, ContrastTraditionComponent, SharedImagesComponent],
+  imports: [CommonModule, ContrastOpenseadragonComponent, ContrastTraditionComponent, SharedImagesComponent, NavigationArrowsComponent],
   standalone: true,
   template: `
    <div class="flex flex-col h-screen w-screen">
@@ -24,6 +25,10 @@ import { ContrastOpenseadragonComponent } from './openseadragon/openseadragon.co
       </div>
     </div>
    </div>
+   <app-navigation-arrows 
+        leftArrowUrl="/introduction/home"
+        rightArrowUrl="/introduction/operate">
+    </app-navigation-arrows>
   `
 })
 export class ContrastLayoutComponent{
